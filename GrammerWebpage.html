@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CREATE DREAM</title>
+    <style>
+        /* CSS Styling */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1.title {
+            margin: 0;
+            font-size: 3em;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-family: 'Georgia', serif;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .menu-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            background-color: white;
+            color: var(--primary-color);
+            border: 2px solid var(--accent-color);
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .menu-btn:hover {
+            background-color: var(--accent-color);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .set-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .set-btn {
+            padding: 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .set-btn:hover {
+            background-color: var(--accent-color);
+        }
+
+        .back-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-size: 1em;
+        }
+
+        .back-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .question-block {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 5px solid var(--accent-color);
+            border-radius: 5px;
+        }
+
+        .question-block p {
+            font-weight: bold;
+            margin-top: 0;
+        }
+
+        .options label {
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background-color: #219a52;
+        }
+
+        #result {
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--primary-color);
+            padding: 20px;
+            background-color: #e8f8f5;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .video-link {
+            display: block;
+            padding: 15px;
+            background: #ffeaa7;
+            color: #d35400;
+            text-decoration: none;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            border-left: 5px solid #d35400;
+        }
+        
+        .video-link:hover {
+            background: #fdcb6e;
+        }
+
+        .exit-message {
+            text-align: center;
+            font-size: 1.5em;
+            color: #e74c3c;
+            padding: 50px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="title">CREATE DREAM</h1>
+        <p>Your Ultimate Grammar Preparation Portal</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Main Menu Screen -->
+        <div id="main-menu" class="screen active">
+            <h2>Select an Option:</h2>
+            <button class="menu-btn" onclick="openCategory('Tense Identification (40 Marks)')">1. Tense Identification MCQ</button>
+            <button class="menu-btn" onclick="openCategory('Infinite Verb Identification (40 Marks)')">2. Infinite Verb Identification MCQ</button>
+            <button class="menu-btn" onclick="openCategory('Pronoun Paper (40 Marks)')">3. Pronoun Paper MCQ</button>
+            <button class="menu-btn" onclick="showScreen('exit-screen')">4. Exit Webpage</button>
+            <button class="menu-btn" onclick="showScreen('video-screen')">5. Grammar Videos</button>
+        </div>
+
+        <!-- Set Selection Screen -->
+        <div id="set-selection" class="screen">
+            <button class="back-btn" onclick="showScreen('main-menu')">← Back to Menu</button>
+            <h2 id="category-title">Category</h2>
+            <p>Select a set to begin your 100-question exam:</p>
+            <div class="set-grid">
+                <button class="set-btn" onclick="startExam('A')">Set A</button>
+                <button class="set-btn" onclick="startExam('B')">Set B</button>
+                <button class="set-btn" onclick="startExam('C')">Set C</button>
+                <button class="set-btn" onclick="startExam('D')">Set D</button>
+                <button class="set-btn" onclick="startExam('E')">Set E</button>
+            </div>
+        </div>
+
+        <!-- Exam Screen -->
+        <div id="exam-screen" class="screen">
+            <button class="back-btn" onclick="showScreen('set-selection')">← Cancel Exam</button>
+            <h2 id="exam-title">Exam</h2>
+            <p><em>100 Questions | Scaled to 40 Marks</em></p>
+            <div id="questions-container"></div>
+            <button class="submit-btn" onclick="submitExam()">Submit Answers</button>
+            <div id="result"></div>
+        </div>
+
+        <!-- Videos Screen -->
+        <div id="video-screen" class="screen">
+            <button class="back-btn" onclick="showScreen('main-menu')">← Back to Menu</button>
+            <h2>Educational Videos</h2>
+            <p>Click on the links below to watch grammar explanations on YouTube:</p>
+            <a class="video-link" href="https://www.youtube.com/results?search_query=english+tenses+explanation" target="_blank">📺 Master English Tenses</a>
+            <a class="video-link" href="https://www.youtube.com/results?search_query=infinitive+verbs+english+grammar" target="_blank">📺 Understanding Infinite Verbs & Gerunds</a>
+            <a class="video-link" href="https://www.youtube.com/results?search_query=pronouns+in+english+grammar" target="_blank">📺 Complete Pronouns Guide</a>
+            <a class="video-link" href="https://www.youtube.com/results?search_query=english+grammar+full+course" target="_blank">📺 Full English Grammar Course</a>
+        </div>
+
+        <!-- Exit Screen -->
+        <div id="exit-screen" class="screen">
+            <div class="exit-message">
+                <h2>You have exited CREATE DREAM.</h2>
+                <p>You may now safely close this browser tab.</p>
+                <button class="menu-btn" style="max-width: 200px; margin: 30px auto;" onclick="showScreen('main-menu')">Return to Home</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // State variables
+        let currentCategory = "";
+        let currentSet = "";
+        let currentQuestions = [];
+
+        // BASE QUESTIONS
+        // You can add your actual questions into these arrays. The generator function below 
+        // will ensure there are always exactly 100 questions displayed by looping through these.
+        const baseTenses = [
+            { q: "He ___ to the market yesterday.", options: ["goes", "went", "has gone", "going"], ans: 1 },
+            { q: "I ___ a letter when she arrived.", options: ["was writing", "wrote", "am writing", "have written"], ans: 0 },
+            { q: "They ___ playing football since morning.", options: ["are", "were", "have been", "had"], ans: 2 },
+            { q: "By next year, I ___ my degree.", options: ["will finish", "will have finished", "finished", "have finished"], ans: 1 },
+            { q: "She ___ coffee every morning.", options: ["drinks", "drinking", "drank", "is drinking"], ans: 0 }
+        ];
+
+        const baseVerbs = [
+            { q: "Identify the infinitive: She loves to read books.", options: ["She", "loves", "to read", "books"], ans: 2 },
+            { q: "I want ___ him about the news.", options: ["tell", "to tell", "telling", "told"], ans: 1 },
+            { q: "He is too tired ___ any further.", options: ["walk", "walking", "to walk", "walks"], ans: 2 },
+            { q: "Identify the non-finite verb: Swimming is a good exercise.", options: ["Swimming", "is", "a", "good"], ans: 0 },
+            { q: "We decided ___ early.", options: ["leave", "to leave", "leaving", "left"], ans: 1 }
+        ];
+
+        const basePronouns = [
+            { q: "The book on the table is ___.", options: ["my", "me", "mine", "I"], ans: 2 },
+            { q: "___ is knocking at the door?", options: ["Who", "Whom", "Whose", "Which"], ans: 0 },
+            { q: "She hurt ___ while playing.", options: ["her", "herself", "she", "hers"], ans: 1 },
+            { q: "I have lost the pen ___ you gave me.", options: ["who", "whom", "which", "whose"], ans: 2 },
+            { q: "Between you and ___, this is a secret.", options: ["I", "me", "my", "mine"], ans: 1 }
+        ];
+
+        // FUNCTION TO GENERATE EXACTLY 100 QUESTIONS
+        // This function takes your base questions and repeats them until it reaches exactly 100.
+        // Once you manually type out 100 questions in the base arrays above, this will just return those 100 directly.
+        function generate100Questions(baseArray) {
+            let fullArray = [];
+            for(let i = 0; i < 100; i++) {
+                let originalQuestion = baseArray[i % baseArray.length];
+                fullArray.push({
+                    q: originalQuestion.q,
+                    options: originalQuestion.options,
+                    ans: originalQuestion.ans
+                });
+            }
+            return fullArray;
+        }
+
+        const questionBank = {
+            "Tense Identification (40 Marks)": generate100Questions(baseTenses),
+            "Infinite Verb Identification (40 Marks)": generate100Questions(baseVerbs),
+            "Pronoun Paper (40 Marks)": generate100Questions(basePronouns)
+        };
+
+        // Navigation function
+        function showScreen(screenId) {
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => screen.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            
+            if(screenId !== 'exam-screen') {
+                document.getElementById('result').style.display = "none";
+                document.getElementById('result').innerHTML = "";
+            }
+        }
+
+        // Open specific category
+        function openCategory(categoryName) {
+            currentCategory = categoryName;
+            document.getElementById('category-title').innerText = categoryName;
+            showScreen('set-selection');
+        }
+
+        // Generate and start exam
+        function startExam(setName) {
+            currentSet = setName;
+            document.getElementById('exam-title').innerText = `${currentCategory} - Set ${setName}`;
+            
+            // Randomize the 100 questions
+            currentQuestions = [...questionBank[currentCategory]].sort(() => Math.random() - 0.5);
+            
+            const container = document.getElementById('questions-container');
+            container.innerHTML = ""; // clear previous
+
+            currentQuestions.forEach((item, index) => {
+                let html = `
+                    <div class="question-block" id="block-${index}">
+                        <p>Q${index + 1}. ${item.q}</p>
+                        <div class="options">
+                `;
+                
+                item.options.forEach((opt, optIndex) => {
+                    html += `
+                        <label>
+                            <input type="radio" name="q${index}" value="${optIndex}">
+                            ${opt}
+                        </label>
+                    `;
+                });
+
+                html += `</div></div>`;
+                container.innerHTML += html;
+            });
+
+            document.querySelector('.submit-btn').style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+            showScreen('exam-screen');
+            window.scrollTo(0, 0); // Scroll to top when exam starts
+        }
+
+        // Calculate and display score
+        function submitExam() {
+            let correctCount = 0;
+            
+            currentQuestions.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                const block = document.getElementById(`block-${index}`);
+                
+                if (selected) {
+                    if (parseInt(selected.value) === item.ans) {
+                        correctCount++;
+                        block.style.borderLeftColor = "#27ae60"; // Green for correct
+                    } else {
+                        block.style.borderLeftColor = "#e74c3c"; // Red for incorrect
+                    }
+                } else {
+                    block.style.borderLeftColor = "#f1c40f"; // Yellow for unattempted
+                }
+            });
+
+            // Scale score (100 questions out of 40 marks)
+            const totalQuestions = currentQuestions.length;
+            const marksPerQuestion = 40 / totalQuestions; // 40/100 = 0.4 marks per question
+            const finalScore = (correctCount * marksPerQuestion).toFixed(1); // Rounds to 1 decimal place (e.g. 38.4)
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `
+                Exam Submitted Successfully!<br><br>
+                <strong>Final Score: ${finalScore} / 40 Marks</strong> <br>
+                <span style="font-size: 0.6em; color: #7f8c8d;">(You got ${correctCount} out of 100 questions correct)</span>
+            `;
+            
+            document.querySelector('.submit-btn').style.display = 'none';
+            
+            // Scroll down to see the results
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
